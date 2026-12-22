@@ -599,7 +599,7 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
       <div class="form-actions">
         <button class="btn btn-green" type="submit">Submit admission enquiry</button>
         <button class="btn btn-wa" type="button" id="wa-direct">WhatsApp enquiry</button>
-        <small id="form-status" role="status" aria-live="polite">Submitting opens WhatsApp with your details filled in. Nothing is stored on this page.</small>
+        <small id="form-status" role="status" aria-live="polite">Your enquiry is saved to our admissions sheet. You can also send it on WhatsApp.</small>
       </div>
     </form>
   </div>
@@ -696,17 +696,42 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
     window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
   }
 
-  form.addEventListener("submit", function (e) {
+  var SHEET_ENDPOINT = "https://script.google.com/a/macros/allenvijayawada.in/s/AKfycbxS7IEbOpP5z2TkgpDI87ClQRaPQ_FMyiYzhaZBpHaFQlF2ZEIBVKjQQkFPd7vr1AH7/exec";
+
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
-    if (form.website.value) return;
+    if (form.website.value) return; // honeypot
     if (!check()) {
       status.textContent = "Please fix the highlighted fields.";
       var first = form.querySelector('[data-invalid="true"] input, [data-invalid="true"] select');
       if (first) first.focus();
       return;
     }
-    status.textContent = "Opening WhatsApp with your details. If nothing opens, call one of the numbers on this page.";
-    openWhatsApp(message());
+    var payload = {
+      timestamp: new Date().toISOString(),
+      name: form.name.value.trim(),
+      phone: form.mobile.value.trim(),
+      studentClass: form["class"].value,
+      school: form.school.value.trim(),
+      program: form.program.value,
+      district: form.district.value.trim(),
+      preferredContact: form.contact.value,
+      message: form.message.value.trim(),
+      source: "ALLEN Vijayawada x Sankalpa Premium Website"
+    };
+    status.textContent = "Submitting enquiry...";
+    try {
+      await fetch(SHEET_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      status.textContent = "Thank you. Your admission enquiry has been submitted.";
+      form.reset();
+    } catch (err) {
+      status.textContent = "We could not submit the form right now. Please call one of the admission numbers.";
+    }
   });
 
   document.getElementById("wa-direct").addEventListener("click", function () {
