@@ -4,139 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALLEN Vijayawada Residential Campus</title>
-<meta name="claude:search" content="Admissions website for ALLEN Vijayawada, a residential coaching campus in Edupugallu, Vijayawada, in association with Sankalpa Junior College. It presents IIT-JEE and NEET-UG preparation, a long-term pathway, the admission process, campus details and an enquiry form. Styled as a premium institution website with navy and ALLEN green, gold accents and clean white sections.">
+<meta name="description" content="ALLEN Vijayawada residential campus in Edupugallu, in association with Sankalpa Junior College. IIT-JEE and NEET-UG preparation, admissions 2027-29, results and campus life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Design plan: deep green (#024f2d) primary, warm yellow accent, white and pale-sage
-   sections, Exo for headings, Rubik for body. Sticky header, dark hero,
-   stat strip, program cards, step timelines, subject cards, enquiry form, dark footer. */
 :root{
-  --green:#024f2d;
-  --navy-2:#13335a;
-  --green-2:#0a6b3f;
-  --green-dark:#0b2540;
   --navy:#0b2540;
+  --navy-2:#13335a;
+  --green:#024f2d;
+  --green-2:#0a6b3f;
   --sage:#eef3ea;
   --ink:#1f242e;
   --text:#5d666d;
   --line:#e3e8e4;
   --gold:#ffc107;
-  --white:#ffffff;
-  --radius:6px;
+  --white:#fff;
+  --mx:50%;--my:50%;
   --heading:"Exo",system-ui,sans-serif;
   --body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--white);color:var(--text);font:400 16px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--white);color:var(--text);font:400 16px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
 a{color:var(--green)}
-h1,h2,h3,h4{font-family:var(--heading);color:var(--ink);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
-h1{font-size:clamp(2.4rem,5.4vw,3.9rem);font-weight:800;color:#fff;letter-spacing:-.01em}
-h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:700}
+h1,h2,h3{font-family:var(--heading);color:var(--ink);line-height:1.12;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:800;color:#fff;letter-spacing:-.015em}
+h2{font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700}
 h3{font-size:1.25rem;font-weight:700}
 p{margin:0 0 1em}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
-section{padding:clamp(60px,8vw,110px) 0;scroll-margin-top:90px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto;position:relative}
+section{padding:clamp(64px,9vw,120px) 0;position:relative;scroll-margin-top:90px}
 .kicker{display:flex;align-items:center;gap:12px;font:600 .8rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
 .kicker::before{content:"";width:28px;height:3px;background:var(--gold)}
 .lead{font-size:1.08rem;max-width:64ch}
 .center{text-align:center}
 .center .lead{margin-inline:auto}
 .center .kicker{justify-content:center}
-.center .kicker::after{content:"";width:28px;height:3px;background:var(--gold)}
 .center .kicker::before{display:none}
+.center .kicker::after{content:"";width:28px;height:3px;background:var(--gold)}
 
-/* Buttons: 4px radius, uppercase, the same restrained feel as the reference */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 26px;border-radius:4px;font:600 .9rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.btn:hover{transform:translateY(-2px)}
+/* Cursor spotlight: follows the mouse across the page */
+.spotlight{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,193,7,.13),transparent 62%);transform:translate3d(var(--cx,-999px),var(--cy,-999px),0);z-index:1;transition:opacity .4s;opacity:0}
+.spotlight.on{opacity:1}
+@media (hover:none){.spotlight{display:none}}
+
+/* Buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 28px;border-radius:4px;font:600 .9rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;overflow:hidden;will-change:transform}
+.btn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--bx,50%) var(--by,50%),rgba(255,255,255,.35),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.btn:hover::after{opacity:1}
 .btn-gold{background:var(--gold);color:var(--ink)}
-.btn-gold:hover{background:#ffd54f}
+.btn-gold:hover{box-shadow:0 14px 30px rgba(255,193,7,.35)}
 .btn-green{background:var(--green);color:#fff}
-.btn-green:hover{background:var(--green-dark)}
-.btn-outline{border-color:currentColor;color:var(--green);background:transparent}
-.btn-outline:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-green:hover{background:var(--navy)}
+.btn-outline{border-color:var(--green);color:var(--green);background:transparent}
+.btn-outline:hover{background:var(--green);color:#fff}
 .btn-light{border-color:#fff;color:#fff;background:transparent}
-.btn-light:hover{background:#fff;color:var(--green-dark)}
+.btn-light:hover{background:#fff;color:var(--navy)}
 .btn-wa{background:#1d7a4a;color:#fff}
 .btn-wa:hover{background:#15603a}
 
 /* Top contact bar */
-.topbar{background:var(--navy);color:#cfe3d7;font-size:.9rem}
-.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:10px 0}
-.topbar a{color:#fff;text-decoration:none;font-weight:500}
+.topbar{background:var(--navy);color:#c3d3e6;font-size:.9rem;position:relative;z-index:60}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:10px 0}
+.topbar a{color:#fff;text-decoration:none;font-weight:500;transition:color .2s}
 .topbar a:hover{color:var(--gold)}
 .topbar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
 
 /* Header */
-.site-header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 16px rgba(31,36,46,.08)}
+.site-header{position:sticky;top:0;z-index:50;background:#fff;transition:box-shadow .3s,background .3s}
+.site-header.scrolled{box-shadow:0 6px 24px rgba(11,37,64,.12)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
-.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
-.brand strong{font:800 1.4rem/1.05 var(--heading);color:var(--green);letter-spacing:-.01em}
-.brand span{font-size:.78rem;color:var(--text);font-weight:500;margin-top:4px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand .sep{width:1px;height:40px;background:var(--line)}
 .nav{display:flex;align-items:center;gap:2px}
-.nav a{color:var(--ink);text-decoration:none;font:600 .9rem var(--body);padding:10px 12px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
-.nav a:hover{color:var(--green);background:var(--sage)}
+.nav a{color:var(--ink);text-decoration:none;font:600 .88rem var(--body);padding:10px 12px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;position:relative;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav a:hover{color:var(--green)}
+.nav a:hover::after{transform:scaleX(1)}
 .nav .btn{margin-left:10px;min-height:44px;padding:0 20px;font-size:.82rem}
+.nav .btn::after{display:none}
 .menu-toggle{display:none;background:none;border:2px solid var(--green);color:var(--green);border-radius:4px;padding:9px 14px;font:600 .85rem var(--body);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
 @media (max-width:1080px){
   .menu-toggle{display:inline-block}
-  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;padding:12px 20px 20px;box-shadow:0 14px 24px rgba(31,36,46,.1)}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;padding:12px 20px 20px;box-shadow:0 14px 24px rgba(11,37,64,.12)}
   .nav.open{display:flex}
   .nav a{padding:13px 10px;border-bottom:1px solid var(--line);border-radius:0}
-  .nav .btn{margin:14px 0 0}
-  .brand span{display:none}
+  .nav a::after{display:none}
+  .nav .btn{margin:14px 0 0;justify-content:center}
+  .brand .sep,.brand .sub{display:none}
 }
 
-/* Hero */
-.hero{position:relative;background:radial-gradient(900px 500px at 85% 10%,rgba(255,193,7,.16),transparent 60%),linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 50%,var(--green) 100%);color:#d6e6dc;padding:clamp(80px,11vw,140px) 0 clamp(80px,10vw,120px);overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;max-width:800px;max-height:800px;border-radius:50%;border:1px solid rgba(255,255,255,.08);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,80px);align-items:center}
-.tagline{display:inline-block;color:var(--gold);font:600 .9rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px}
-.hero .lead{color:#d6e6dc;font-size:1.12rem;margin:22px 0 34px}
+/* Hero with photo slideshow and pointer parallax */
+.hero{position:relative;min-height:min(92vh,880px);display:flex;align-items:center;overflow:hidden;background:var(--navy);color:#d6e2ef;isolation:isolate}
+.slides{position:absolute;inset:-4%;z-index:-2}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 9s linear}
+.slide.active{opacity:1;transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(11,37,64,.95) 18%,rgba(11,37,64,.7) 55%,rgba(2,79,45,.55) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,70px);align-items:center;padding:clamp(60px,8vw,110px) 0}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);font:700 .8rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border-radius:4px;margin-bottom:24px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.8);opacity:.35}}
+.word{display:inline-block;opacity:1;transform:translateY(0);animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.hero h1 .gold{color:var(--gold)}
+.hero .lead{color:#d6e2ef;font-size:1.12rem;margin:22px 0 34px;max-width:52ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
-.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:clamp(24px,3.5vw,36px);backdrop-filter:blur(4px)}
-.hero-card h2{color:#fff;font-size:1.4rem;margin-bottom:6px}
-.hero-card>p{color:#c4dbcd;font-size:.95rem}
-.hero-card ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;counter-reset:c}
-.hero-card li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:6px;background:rgba(0,0,0,.14);color:#fff;font-weight:500}
+.hero-card{background:rgba(11,37,64,.55);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:clamp(24px,3.4vw,36px);backdrop-filter:blur(8px);transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.hero-card h2{color:#fff;font-size:1.4rem}
+.hero-card>p{color:#c3d3e6;font-size:.95rem}
+.hero-card ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.hero-card li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:6px;background:rgba(255,255,255,.07);color:#fff;font-weight:500;transition:background .3s,transform .3s}
+.hero-card li:hover{background:rgba(255,193,7,.16);transform:translateX(6px)}
 .hero-card li b{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--ink);font:800 .9rem var(--heading)}
-.badge{display:inline-block;background:var(--gold);color:var(--ink);font:700 .8rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:4px;margin-bottom:24px}
-@media (max-width:920px){.hero .wrap{grid-template-columns:1fr}}
+.slide-dots{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.slide-dots button{width:34px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer;padding:0;transition:background .3s,width .3s}
+.slide-dots button[aria-current="true"]{background:var(--gold);width:56px}
+@media (max-width:920px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto}}
 
-/* Stat strip */
-.stats{background:var(--white);position:relative;z-index:2;margin-top:-54px;padding:0}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(31,36,46,.12);overflow:hidden}
-.stat{padding:28px 24px;text-align:center;border-right:1px solid var(--line)}
+/* Marquee */
+.marquee{background:var(--gold);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0;position:relative;z-index:3}
+.marquee-track{display:inline-flex;gap:48px;animation:slide 32s linear infinite;font:700 1.05rem var(--heading);text-transform:uppercase;letter-spacing:.06em}
+.marquee-track span::after{content:"◆";margin-left:48px;color:var(--navy);font-size:.8rem}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Stats */
+.stats{background:#fff;position:relative;z-index:4;margin-top:-54px;padding:0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:10px;box-shadow:0 22px 44px rgba(11,37,64,.14);overflow:hidden}
+.stat{padding:30px 22px;text-align:center;border-right:1px solid var(--line);transition:background .3s}
+.stat:hover{background:var(--sage)}
 .stat:last-child{border-right:0}
-.stat strong{display:block;font:800 1.9rem/1.1 var(--heading);color:var(--green)}
+.stat strong{display:block;font:800 2.1rem/1.1 var(--heading);color:var(--green);font-variant-numeric:tabular-nums}
 .stat span{font-size:.9rem;color:var(--text)}
 @media (max-width:820px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
 /* Intro */
 .intro{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,80px);align-items:center}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.checks li{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;background:var(--sage);border-radius:var(--radius);color:var(--ink);font-weight:500}
+.checks li{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;background:var(--sage);border-radius:6px;color:var(--ink);font-weight:500;transition:transform .35s,box-shadow .35s}
+.checks li:hover{transform:translateX(10px);box-shadow:0 12px 24px rgba(11,37,64,.08)}
 .checks li::before{content:"";flex:none;width:12px;height:12px;margin-top:8px;background:var(--green);transform:rotate(45deg)}
 @media (max-width:900px){.intro{grid-template-columns:1fr}}
 
-/* Program cards */
+/* Program cards with pointer tilt and spotlight */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:34px 30px;display:flex;flex-direction:column;gap:12px;position:relative;transition:transform .25s,box-shadow .25s}
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--green);border-radius:10px 10px 0 0}
-.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px rgba(31,36,46,.1)}
+.card{--rx:0deg;--ry:0deg;position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:34px 30px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;text-align:left}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(255,193,7,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--green)}
+.card:hover{box-shadow:0 26px 48px rgba(11,37,64,.14)}
 .card .tag{align-self:flex-start;font:600 .75rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:4px;background:var(--sage);color:var(--green)}
-.card h3{font-size:1.4rem;margin:6px 0 0}
+.card h3{font-size:1.45rem;margin:6px 0 0}
 .card p{margin:0}
-.card .more{margin-top:auto;padding-top:10px;color:var(--green);font-weight:600;text-decoration:none;letter-spacing:.04em;text-transform:uppercase;font-size:.86rem}
-.card .more:hover{color:var(--gold)}
-.card.featured{background:var(--green);border-color:var(--green)}
-.card.featured::before{background:var(--gold)}
+.card .more{margin-top:auto;padding-top:10px;color:var(--green);font-weight:600;text-decoration:none;letter-spacing:.04em;text-transform:uppercase;font-size:.86rem;display:inline-flex;gap:6px;transition:gap .3s,color .3s}
+.card .more:hover{gap:12px;color:var(--navy)}
+.card.featured{background:var(--navy);border-color:var(--navy)}
+.card.featured::after{background:var(--gold)}
 .card.featured h3,.card.featured p{color:#fff}
-.card.featured p{color:#d6e6dc}
+.card.featured p{color:#c3d3e6}
 .card.featured .tag{background:rgba(255,255,255,.12);color:#fff}
 .card.featured .more{color:var(--gold)}
 @media (max-width:980px){.cards{grid-template-columns:1fr}}
@@ -147,82 +176,132 @@ section{padding:clamp(60px,8vw,110px) 0;scroll-margin-top:90px}
 .subj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
 .subj-head p{margin:0;max-width:52ch}
 .subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.subject{background:#fff;border-radius:10px;padding:30px 28px;border-top:4px solid var(--green)}
+.subject{position:relative;background:#fff;border-radius:12px;padding:30px 28px;border-top:4px solid var(--green);overflow:hidden;transition:transform .35s,box-shadow .35s}
+.subject:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(11,37,64,.12)}
 .subject h3{display:flex;align-items:center;gap:12px}
-.subject h3 i{font:800 .75rem/1 var(--body);letter-spacing:.1em;color:#fff;background:var(--green);padding:6px 8px;border-radius:4px;font-style:normal}
+.subject h3 i{font:800 .8rem/1 var(--body);letter-spacing:.08em;color:#fff;background:var(--green);padding:7px 9px;border-radius:4px;font-style:normal;transition:background .3s,transform .3s}
+.subject:hover h3 i{background:var(--gold);color:var(--ink);transform:rotate(-8deg)}
 .subject ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .subject li{padding-left:22px;position:relative}
 .subject li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
 @media (max-width:980px){.subjects{grid-template-columns:1fr}}
 
-/* Steps / timeline */
+/* Timeline with scroll-linked progress */
 .timeline{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;position:relative}
-.timeline li{background:#fff;border-radius:10px;padding:30px 26px;border:1px solid var(--line);counter-increment:s}
+.timeline li{position:relative;background:#fff;border-radius:12px;padding:30px 26px;border:1px solid var(--line);counter-increment:s;transition:transform .35s,border-color .35s}
+.timeline li:hover{transform:translateY(-6px);border-color:var(--gold)}
 .timeline li::before{content:"0" counter(s);display:block;font:800 2.2rem/1 var(--heading);color:var(--green);margin-bottom:16px}
 .timeline p{margin:0;font-size:.96rem}
 .timeline h3{font-size:1.15rem}
 @media (max-width:980px){.timeline{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.timeline{grid-template-columns:1fr}}
-.note{margin-top:28px;background:#fff8dc;border-left:4px solid var(--gold);padding:16px 20px;border-radius:0 var(--radius) var(--radius) 0;color:var(--ink)}
+.note{margin-top:28px;background:#fff8dc;border-left:4px solid var(--gold);padding:16px 20px;border-radius:0 6px 6px 0;color:var(--ink)}
 .pathway-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
 @media (max-width:900px){.pathway-head{grid-template-columns:1fr}}
 
-/* Approach band */
-.approach{background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#d6e6dc}
+/* Approach band with orbiting cycle */
+.approach{background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#c3d3e6;overflow:hidden}
 .approach h2{color:#fff}
 .approach .kicker{color:var(--gold)}
-.approach .lead{color:#d6e6dc}
+.approach .lead{color:#c3d3e6}
 .loop{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:56px}
-.loop>div{text-align:center;padding:30px 14px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.04)}
-.loop .dot{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--gold);color:var(--ink);font:800 1.4rem var(--heading)}
+.loop>div{text-align:center;padding:30px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);transition:transform .35s,background .35s,border-color .35s}
+.loop>div:hover{transform:translateY(-8px);background:rgba(255,193,7,.1);border-color:var(--gold)}
+.loop .dot{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--gold);color:var(--ink);font:800 1.4rem var(--heading);animation:float 4s ease-in-out infinite}
+.loop>div:nth-child(2n) .dot{animation-delay:-1.2s}
+.loop>div:nth-child(3n) .dot{animation-delay:-2.4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .loop h3{color:#fff;font-size:1.15rem;margin:0 0 6px}
-.loop p{margin:0;font-size:.9rem;color:#c4dbcd}
+.loop p{margin:0;font-size:.92rem}
 @media (max-width:900px){.loop{grid-template-columns:1fr 1fr}}
 
-/* Admissions */
+/* Results */
+.results-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,4vw,56px);align-items:center}
+.results-img{border-radius:12px;box-shadow:0 26px 50px rgba(11,37,64,.16);transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:perspective(1200px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.counter-list{display:grid;gap:18px}
+.counter{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;transition:transform .3s,box-shadow .3s}
+.counter:hover{transform:translateX(8px);box-shadow:0 16px 30px rgba(11,37,64,.1)}
+.counter strong{display:block;font:800 2.6rem/1 var(--heading);color:var(--green);font-variant-numeric:tabular-nums}
+.counter span{font-size:.95rem;color:var(--ink);font-weight:500}
+.counter small{display:block;color:var(--text);font-size:.8rem;margin-top:6px}
+@media (max-width:900px){.results-grid{grid-template-columns:1fr}}
+
+/* Adm grid */
 .adm-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,80px);align-items:start}
-.adm-grid .lead{margin-bottom:0}
 @media (max-width:900px){.adm-grid{grid-template-columns:1fr}}
 
-/* Achievers */
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px;margin-top:48px}
+.gallery button{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--navy);grid-column:span 1;grid-row:span 1}
+.gallery button.wide{grid-column:span 2}
+.gallery button.tall{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.gallery button:hover img{transform:scale(1.08);filter:saturate(1.1)}
+.gallery button::after{content:attr(data-label);position:absolute;left:14px;bottom:14px;right:14px;color:#fff;font:600 .95rem var(--body);background:linear-gradient(0deg,rgba(11,37,64,.85),transparent);padding:24px 14px 10px;text-align:left;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);border-radius:0 0 8px 8px;pointer-events:none}
+.gallery button:hover::after,.gallery button:focus-visible::after{transform:none}
+.gallery button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (max-width:900px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:190px}}
+@media (max-width:520px){.gallery{grid-template-columns:1fr}.gallery button.wide{grid-column:span 1}}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
+dialog.lightbox::backdrop{background:rgba(5,15,28,.88)}
+dialog.lightbox img{max-height:86vh;max-width:96vw;border-radius:8px;display:block;margin:auto}
+dialog.lightbox .close{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);font:800 1.3rem var(--heading);cursor:pointer}
+dialog.lightbox .caption{color:#fff;text-align:center;margin-top:12px;font-weight:500}
+
+/* Achievers poster */
 .achievers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
-.placeholder{aspect-ratio:4/5;border-radius:10px;background:repeating-linear-gradient(135deg,#e9efe9 0 16px,#dfe8df 16px 32px);border:2px dashed #a6bfae;display:grid;place-items:center;text-align:center;padding:28px;color:var(--text);font-weight:600}
-.placeholder small{display:block;font-weight:400;margin-top:6px;font-size:.88rem}
-@media (max-width:900px){.achievers{grid-template-columns:1fr}.placeholder{aspect-ratio:16/10}}
+.poster-wrap{position:relative;transform:perspective(1100px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.poster-wrap img{border-radius:10px;box-shadow:0 30px 60px rgba(11,37,64,.22)}
+.poster-wrap::after{content:"";position:absolute;inset:-20px;border-radius:24px;background:radial-gradient(closest-side,rgba(255,193,7,.25),transparent);z-index:-1;filter:blur(10px)}
+@media (max-width:900px){.achievers{grid-template-columns:1fr}}
 
 /* Campus */
 .campus{background:var(--sage)}
-.campus-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
-.campus-photo{aspect-ratio:16/10;border-radius:10px;background:linear-gradient(160deg,#6aa58a,var(--green-dark));display:flex;align-items:flex-end;padding:22px}
-.campus-photo span{background:rgba(1,53,32,.7);color:#fff;padding:8px 12px;border-radius:4px;font-size:.88rem;font-weight:500}
+.campus-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,80px);align-items:center}
+.campus-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campus-photos img{border-radius:10px;height:100%;object-fit:cover;transition:transform .5s,box-shadow .5s}
+.campus-photos img:first-child{grid-row:span 2;aspect-ratio:3/4}
+.campus-photos img:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(11,37,64,.18)}
 .facts{list-style:none;padding:0;margin:22px 0 30px;display:grid;gap:12px}
-.facts li{display:grid;grid-template-columns:110px 1fr;gap:14px;background:#fff;border-radius:var(--radius);padding:16px 18px}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:14px;background:#fff;border-radius:6px;padding:16px 18px;transition:transform .3s}
+.facts li:hover{transform:translateX(8px)}
 .facts b{font:600 .8rem var(--body);color:var(--green);text-transform:uppercase;letter-spacing:.1em;padding-top:3px}
 .campus-actions{display:flex;flex-wrap:wrap;gap:14px}
 @media (max-width:900px){.campus-grid{grid-template-columns:1fr}}
 
+/* Events strip */
+.events{background:var(--navy);color:#c3d3e6;overflow:hidden}
+.events h2{color:#fff}
+.events .kicker{color:var(--gold)}
+.events .kicker::before{background:var(--gold)}
+.events-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;margin-top:36px}
+.events-grid img{border-radius:10px;transition:transform .5s;box-shadow:0 24px 40px rgba(0,0,0,.3)}
+.events-grid img:hover{transform:scale(1.02) rotate(-.4deg)}
+.events .lead{color:#c3d3e6}
+@media (max-width:900px){.events-grid{grid-template-columns:1fr}}
+
 /* Enquiry */
 .enquiry-grid{display:grid;grid-template-columns:.85fr 1.25fr;gap:clamp(36px,6vw,80px);align-items:start}
 .call-list{display:grid;gap:12px;margin:24px 0}
-.call-list a{display:flex;align-items:center;gap:14px;background:var(--sage);border-radius:var(--radius);padding:16px 18px;text-decoration:none;color:var(--green);font:700 1.1rem var(--heading)}
+.call-list a{display:flex;align-items:center;gap:14px;background:var(--sage);border-radius:6px;padding:16px 18px;text-decoration:none;color:var(--green);font:700 1.1rem var(--heading);transition:transform .3s,background .3s}
 .call-list a::before{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg);flex:none}
-.call-list a:hover{background:#e0eadb}
+.call-list a:hover{background:#e0eadb;transform:translateX(8px)}
 .enquiry-side ul{padding-left:18px;color:var(--ink)}
-form.enquiry{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(26px,3.5vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:20px;box-shadow:0 20px 40px rgba(31,36,46,.06)}
+form.enquiry{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(26px,3.5vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:20px;box-shadow:0 20px 40px rgba(11,37,64,.06)}
 .field{display:flex;flex-direction:column;gap:7px}
 .field.full{grid-column:1/-1}
 .field label{font:600 .88rem var(--body);color:var(--ink);letter-spacing:.02em}
 .req{color:var(--green)}
-.field input,.field select,.field textarea{font:400 1rem var(--body);color:var(--ink);background:#fff;border:1.5px solid #cdd6cf;border-radius:4px;padding:12px 14px;width:100%}
+.field input,.field select,.field textarea{font:400 1rem var(--body);color:var(--ink);background:#fff;border:1.5px solid #cdd6cf;border-radius:4px;padding:12px 14px;width:100%;transition:border-color .25s,box-shadow .25s}
 .field textarea{min-height:100px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--gold);outline-offset:0;border-color:var(--green)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(255,193,7,.35)}
 .field .err{color:#a1261a;font-size:.86rem;display:none}
 .field[data-invalid="true"] input,.field[data-invalid="true"] select{border-color:#a1261a}
 .field[data-invalid="true"] .err{display:block}
 fieldset.field{border:0;padding:0;margin:0}
 fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 .radio-row{display:flex;flex-wrap:wrap;gap:10px}
-.radio-row label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #cdd6cf;border-radius:4px;padding:10px 14px;font-weight:500;cursor:pointer;font-size:.95rem;color:var(--ink)}
+.radio-row label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #cdd6cf;border-radius:4px;padding:10px 14px;font-weight:500;cursor:pointer;font-size:.95rem;color:var(--ink);transition:border-color .25s,background .25s}
 .radio-row input{accent-color:var(--green);width:16px;height:16px;margin:0}
 .radio-row label:has(input:checked){border-color:var(--green);background:var(--sage)}
 .form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -232,19 +311,29 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 @media (max-width:560px){form.enquiry{grid-template-columns:1fr}}
 
 /* Footer */
-.site-footer{background:var(--navy);color:#b9d1c3;padding:72px 0 30px;font-size:.95rem}
+.site-footer{background:var(--navy);color:#b3c4d8;padding:72px 0 30px;font-size:.95rem}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-.site-footer h3{color:#fff;font-size:1.05rem;margin-bottom:16px;letter-spacing:.02em}
+.site-footer h3{color:#fff;font-size:1.05rem;margin-bottom:16px}
 .site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.site-footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+.site-footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);transition:color .2s,border-color .2s}
 .site-footer a:hover{color:var(--gold);border-color:var(--gold)}
 .copy{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:860px){.foot-grid{grid-template-columns:1fr}}
+
+/* Scroll reveal: only applied after JS runs; content stays visible without it */
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
 <a href="#main" style="position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:99" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
 <div class="topbar">
   <div class="wrap">
@@ -257,22 +346,22 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
   </div>
 </div>
 
-<header class="site-header">
+<header class="site-header" id="header">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="ALLEN Vijayawada home" style="flex-direction:row;align-items:center;gap:14px">
-      <img src="assets/images/allen-logo.jpg" alt="ALLEN Vijayawada" style="height:44px;width:auto">
-      <span style="width:1px;height:40px;background:var(--line)"></span>
-      <img src="assets/images/sankalpa-logo.jpg" alt="Sankalpa Junior College" style="height:44px;width:auto">
+    <a class="brand" href="#top" aria-label="ALLEN Vijayawada home">
+      <img src="assets/images/allen-logo.jpg" alt="ALLEN Vijayawada">
+      <span class="sep"></span>
+      <img src="assets/images/sankalpa-logo.jpg" alt="Sankalpa Junior College">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#iit-jee">IIT-JEE</a>
       <a href="#neet-ug">NEET-UG</a>
       <a href="#long-term">Long-Term</a>
+      <a href="#results">Results</a>
       <a href="#admissions">Admissions</a>
-      <a href="#campus">Campus</a>
-      <a href="#achievers">Achievers</a>
-      <a href="#enquiry" class="btn btn-gold">Enquire now</a>
+      <a href="#gallery">Campus life</a>
+      <a href="#enquiry" class="btn btn-gold magnetic">Enquire now</a>
     </nav>
   </div>
 </header>
@@ -280,18 +369,30 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 <main id="main">
 
 <!-- HERO -->
-<section class="hero" id="top" style="padding-bottom:clamp(110px,12vw,150px)">
+<section class="hero" id="top" style="padding:0">
+  <div class="slides" aria-hidden="true">
+    <div class="slide active" style="background-image:url(assets/gallery/residence-aerial.jpg)"></div>
+    <div class="slide" style="background-image:url(assets/gallery/campus-corridor.jpg);background-position:center 40%"></div>
+    <div class="slide" style="background-image:url(assets/gallery/classroom-students.jpg)"></div>
+    <div class="slide" style="background-image:url(assets/gallery/aerial-allen-sankalpa.jpg)"></div>
+  </div>
   <div class="wrap">
-    <div>
+    <div class="hero-text">
       <span class="badge">Admissions open for 2027–29</span>
-      <h1>Serious preparation. Closer to home.</h1>
+      <h1 aria-label="Serious preparation. Closer to home.">
+        <span class="word" style="--i:0">Serious</span>
+        <span class="word" style="--i:1">preparation.</span><br>
+        <span class="word gold" style="--i:2">Closer</span>
+        <span class="word gold" style="--i:3">to</span>
+        <span class="word gold" style="--i:4">home.</span>
+      </h1>
       <p class="lead">Focused coaching for IIT-JEE and NEET-UG at our residential campus in Edupugallu, Vijayawada. Structured teaching, regular testing and clear performance analysis.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#enquiry">Book a counselling session</a>
-        <a class="btn btn-light" href="#iit-jee">Explore programs</a>
+        <a class="btn btn-gold magnetic" href="#enquiry">Book a counselling session</a>
+        <a class="btn btn-light magnetic" href="#iit-jee">Explore programs</a>
       </div>
     </div>
-    <aside class="hero-card" aria-labelledby="cycle-title">
+    <aside class="hero-card" id="heroCard" aria-labelledby="cycle-title">
       <h2 id="cycle-title">How every week runs</h2>
       <p>Each topic moves through the same five-step cycle, so nothing is learned once and forgotten.</p>
       <ol>
@@ -303,27 +404,40 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
       </ol>
     </aside>
   </div>
+  <div class="slide-dots" role="group" aria-label="Campus photos">
+    <button type="button" aria-label="Photo 1" aria-current="true"></button>
+    <button type="button" aria-label="Photo 2"></button>
+    <button type="button" aria-label="Photo 3"></button>
+    <button type="button" aria-label="Photo 4"></button>
+  </div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>8,651 ALLENites in IIT seats</span><span>506 in AIIMS through NEET-UG 2025</span><span>13 All India Rank 1s in 16 years</span><span>Sopan-Victory Celebration 2026</span><span>From ALLENites to future doctors</span>
+    <span>8,651 ALLENites in IIT seats</span><span>506 in AIIMS through NEET-UG 2025</span><span>13 All India Rank 1s in 16 years</span><span>Sopan-Victory Celebration 2026</span><span>From ALLENites to future doctors</span>
+  </div>
+</div>
 
 <!-- STATS -->
 <div class="stats" aria-label="At a glance">
   <div class="wrap">
-    <div class="stat"><strong>2027–29</strong><span>Admissions cycle open</span></div>
-    <div class="stat"><strong>3</strong><span>Programs to choose from</span></div>
-    <div class="stat"><strong>5-step</strong><span>Learn, practice, test cycle</span></div>
-    <div class="stat"><strong>Residential</strong><span>Campus in Edupugallu</span></div>
+    <div class="stat"><strong data-count="38">38</strong><span>Years of trust</span></div>
+    <div class="stat"><strong data-count="8651">8,651</strong><span>ALLENites in IIT seats (2024 and 2025)</span></div>
+    <div class="stat"><strong data-count="506">506</strong><span>ALLENites in AIIMS via NEET-UG 2025</span></div>
+    <div class="stat"><strong data-count="13">13</strong><span>All India Rank 1s in 16 years</span></div>
   </div>
 </div>
 
 <!-- INTRO -->
 <section aria-labelledby="intro-title">
   <div class="wrap intro">
-    <div>
+    <div class="reveal">
       <div class="kicker">About the campus</div>
       <h2 id="intro-title">Focused exam preparation, with testing built in.</h2>
       <p class="lead">Students prepare with one clear goal. Teaching follows a fixed structure, and progress is measured at every stage.</p>
     </div>
-    <ul class="checks">
+    <ul class="checks reveal">
       <li>Structured academic preparation</li>
       <li>JEE Main and JEE Advanced preparation</li>
       <li>NEET-UG preparation</li>
@@ -336,27 +450,27 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 <!-- PROGRAMS -->
 <section style="padding-top:0" aria-labelledby="programs-title">
   <div class="wrap center">
-    <div class="kicker">Choose your path</div>
-    <h2 id="programs-title">Three programs. One clear route.</h2>
-    <p class="lead">Pick the program that matches your child's goal, or talk to a counsellor first.</p>
+    <div class="kicker reveal">Choose your path</div>
+    <h2 id="programs-title" class="reveal">Three programs. One clear route.</h2>
+    <p class="lead reveal">Pick the program that matches your child's goal, or talk to a counsellor first.</p>
     <div class="cards" style="text-align:left">
-      <article class="card">
+      <article class="card tilt reveal">
         <span class="tag">Engineering</span>
         <h3>IIT-JEE Preparation</h3>
         <p>Mathematics, Physics and Chemistry, taught together and tracked by subject. Built for JEE Main and JEE Advanced.</p>
-        <a class="more" href="#iit-jee">View details &rarr;</a>
+        <a class="more" href="#iit-jee">View details <span aria-hidden="true">&rarr;</span></a>
       </article>
-      <article class="card featured">
+      <article class="card tilt featured reveal">
         <span class="tag">Medical</span>
         <h3>NEET-UG Preparation</h3>
         <p>Biology aligned to NCERT, with Physics and Chemistry. Diagram, terminology and chapter-wise testing throughout.</p>
-        <a class="more" href="#neet-ug">View details &rarr;</a>
+        <a class="more" href="#neet-ug">View details <span aria-hidden="true">&rarr;</span></a>
       </article>
-      <article class="card">
+      <article class="card tilt reveal">
         <span class="tag">Limited seats</span>
         <h3>NEET / JEE Long-Term</h3>
         <p>An optional, multi-year pathway for students who want more time to build foundations slowly and carefully.</p>
-        <a class="more" href="#long-term">View details &rarr;</a>
+        <a class="more" href="#long-term">View details <span aria-hidden="true">&rarr;</span></a>
       </article>
     </div>
   </div>
@@ -365,7 +479,7 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 <!-- IIT-JEE -->
 <section id="iit-jee" class="sage" aria-labelledby="iit-title">
   <div class="wrap">
-    <div class="subj-head">
+    <div class="subj-head reveal">
       <div>
         <div class="kicker">IIT-JEE</div>
         <h2 id="iit-title">Subject by subject, built for JEE.</h2>
@@ -373,30 +487,9 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
       <p>Each subject follows one principle: understand the concept, apply it to hard problems, then revise on a fixed schedule.</p>
     </div>
     <div class="subjects">
-      <article class="subject">
-        <h3><i>M</i>Mathematics</h3>
-        <ul>
-          <li>Concept clarity in every chapter before moving on</li>
-          <li>Application-based problem solving at JEE difficulty</li>
-          <li>Structured revision before each test</li>
-        </ul>
-      </article>
-      <article class="subject">
-        <h3><i>P</i>Physics</h3>
-        <ul>
-          <li>Build the concept first, then the formula</li>
-          <li>Application-based problems across topics</li>
-          <li>Structured revision in fixed cycles</li>
-        </ul>
-      </article>
-      <article class="subject">
-        <h3><i>C</i>Chemistry</h3>
-        <ul>
-          <li>Physical, organic and inorganic taught as separate tracks</li>
-          <li>Reaction and mechanism practice</li>
-          <li>Regular revision of facts and equations</li>
-        </ul>
-      </article>
+      <article class="subject reveal"><h3><i>M</i>Mathematics</h3><ul><li>Concept clarity in every chapter before moving on</li><li>Application-based problem solving at JEE difficulty</li><li>Structured revision before each test</li></ul></article>
+      <article class="subject reveal"><h3><i>P</i>Physics</h3><ul><li>Build the concept first, then the formula</li><li>Application-based problems across topics</li><li>Structured revision in fixed cycles</li></ul></article>
+      <article class="subject reveal"><h3><i>C</i>Chemistry</h3><ul><li>Physical, organic and inorganic taught as separate tracks</li><li>Reaction and mechanism practice</li><li>Regular revision of facts and equations</li></ul></article>
     </div>
   </div>
 </section>
@@ -404,7 +497,7 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 <!-- NEET-UG -->
 <section id="neet-ug" aria-labelledby="neet-title">
   <div class="wrap">
-    <div class="subj-head">
+    <div class="subj-head reveal">
       <div>
         <div class="kicker">NEET-UG</div>
         <h2 id="neet-title">Biology, Physics and Chemistry for NEET.</h2>
@@ -412,30 +505,9 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
       <p>Biology follows NCERT closely, because that is where NEET questions come from. Physics and Chemistry follow the same cycle.</p>
     </div>
     <div class="subjects">
-      <article class="subject">
-        <h3><i>B</i>Biology (NCERT)</h3>
-        <ul>
-          <li>Preparation aligned to NCERT, chapter by chapter</li>
-          <li>Diagram and terminology revision</li>
-          <li>Regular chapter tests</li>
-        </ul>
-      </article>
-      <article class="subject">
-        <h3><i>P</i>Physics</h3>
-        <ul>
-          <li>Concept building before problem practice</li>
-          <li>Numerical practice graded by difficulty</li>
-          <li>Structured revision in fixed cycles</li>
-        </ul>
-      </article>
-      <article class="subject">
-        <h3><i>C</i>Chemistry</h3>
-        <ul>
-          <li>Physical, organic and inorganic taught as separate tracks</li>
-          <li>Reaction practice and NCERT-based revision</li>
-          <li>Regular chapter tests</li>
-        </ul>
-      </article>
+      <article class="subject reveal"><h3><i>B</i>Biology (NCERT)</h3><ul><li>Preparation aligned to NCERT, chapter by chapter</li><li>Diagram and terminology revision</li><li>Regular chapter tests</li></ul></article>
+      <article class="subject reveal"><h3><i>P</i>Physics</h3><ul><li>Concept building before problem practice</li><li>Numerical practice graded by difficulty</li><li>Structured revision in fixed cycles</li></ul></article>
+      <article class="subject reveal"><h3><i>C</i>Chemistry</h3><ul><li>Physical, organic and inorganic taught as separate tracks</li><li>Reaction practice and NCERT-based revision</li><li>Regular chapter tests</li></ul></article>
     </div>
   </div>
 </section>
@@ -443,7 +515,7 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 <!-- LONG TERM -->
 <section id="long-term" class="sage" aria-labelledby="lt-title">
   <div class="wrap">
-    <div class="pathway-head">
+    <div class="pathway-head reveal">
       <div>
         <div class="kicker">NEET / JEE Long-Term</div>
         <h2 id="lt-title">A slower start, and a stronger finish.</h2>
@@ -451,27 +523,100 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
       <p class="lead" style="margin:0">An optional pathway for students who want more time to build foundations. Seats are limited.</p>
     </div>
     <ol class="timeline">
-      <li><h3>Concept building</h3><p>Foundations first, with patient, step-by-step teaching.</p></li>
-      <li><h3>Progressive practice</h3><p>Problem difficulty rises at a pace the student can sustain.</p></li>
-      <li><h3>Regular assessment</h3><p>Frequent tests show progress before gaps grow.</p></li>
-      <li><h3>Revision cycle</h3><p>Every topic returns on a schedule until it is secure.</p></li>
+      <li class="reveal"><h3>Concept building</h3><p>Foundations first, with patient, step-by-step teaching.</p></li>
+      <li class="reveal"><h3>Progressive practice</h3><p>Problem difficulty rises at a pace the student can sustain.</p></li>
+      <li class="reveal"><h3>Regular assessment</h3><p>Frequent tests show progress before gaps grow.</p></li>
+      <li class="reveal"><h3>Revision cycle</h3><p>Every topic returns on a schedule until it is secure.</p></li>
     </ol>
-    <p class="note">Long-term is an optional, limited-seat pathway. Ask our counsellors whether it suits your child.</p>
+    <p class="note reveal">Long-term is an optional, limited-seat pathway. Ask our counsellors whether it suits your child.</p>
   </div>
 </section>
 
 <!-- APPROACH -->
 <section class="approach" aria-labelledby="approach-title">
   <div class="wrap center">
-    <div class="kicker">Our approach</div>
-    <h2 id="approach-title">Learn, practice, test, analyse, improve.</h2>
-    <p class="lead">The same loop runs every week. Each test feeds the next lesson, so teaching keeps pace with what each student actually knows.</p>
+    <div class="kicker reveal">Our approach</div>
+    <h2 id="approach-title" class="reveal">Learn, practice, test, analyse, improve.</h2>
+    <p class="lead reveal">The same loop runs every week. Each test feeds the next lesson, so teaching keeps pace with what each student actually knows.</p>
     <div class="loop">
-      <div><span class="dot" aria-hidden="true">1</span><h3>Learn</h3><p>Classroom teaching</p></div>
-      <div><span class="dot" aria-hidden="true">2</span><h3>Practice</h3><p>Guided problem sets</p></div>
-      <div><span class="dot" aria-hidden="true">3</span><h3>Test</h3><p>Timed assessments</p></div>
-      <div><span class="dot" aria-hidden="true">4</span><h3>Analyse</h3><p>Find the exact gap</p></div>
-      <div><span class="dot" aria-hidden="true">5</span><h3>Improve</h3><p>Targeted revision</p></div>
+      <div class="reveal"><span class="dot" aria-hidden="true">1</span><h3>Learn</h3><p>Classroom teaching</p></div>
+      <div class="reveal"><span class="dot" aria-hidden="true">2</span><h3>Practice</h3><p>Guided problem sets</p></div>
+      <div class="reveal"><span class="dot" aria-hidden="true">3</span><h3>Test</h3><p>Timed assessments</p></div>
+      <div class="reveal"><span class="dot" aria-hidden="true">4</span><h3>Analyse</h3><p>Find the exact gap</p></div>
+      <div class="reveal"><span class="dot" aria-hidden="true">5</span><h3>Improve</h3><p>Targeted revision</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" aria-labelledby="results-title">
+  <div class="wrap results-grid">
+    <div class="reveal">
+      <div class="kicker">Results</div>
+      <h2 id="results-title">Where dreams turn into achievements.</h2>
+      <p class="lead">Nearly 25% of all IIT seats were secured by ALLENites in each of 2024 and 2025. Our NEET-UG students also took places across AIIMS and top medical colleges.</p>
+      <div class="counter-list" style="margin-top:28px">
+        <div class="counter reveal"><strong data-count="8651">8,651</strong><span>ALLENites selected for IIT seats</span><small>Across 2024 and 2025</small></div>
+        <div class="counter reveal"><strong data-count="506">506</strong><span>ALLENites in AIIMS through NEET-UG 2025</span><small>From the NEET-UG 2025 results infographic</small></div>
+        <div class="counter reveal"><strong data-count="13">13</strong><span>All India Rank 1s in the last 16 years</span><small>Pre-medical entrance exam</small></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <img class="results-img tilt-img" src="assets/gallery/results-iit.jpg" alt="ALLEN results infographic showing IIT seats secured by ALLENites" loading="lazy">
+      <img class="results-img tilt-img" style="margin-top:24px" src="assets/gallery/medical-aiims.jpg" alt="ALLEN infographic showing AIIMS and medical college seats secured through NEET-UG 2025" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVERS -->
+<section id="achievers" class="sage" aria-labelledby="ach-title">
+  <div class="wrap achievers">
+    <div class="poster-wrap tilt-img reveal">
+      <img src="assets/gallery/neet-achievers-2026.jpg" alt="Our NEET 2026 achievers from ALLEN Vijayawada" loading="lazy">
+    </div>
+    <div class="reveal">
+      <div class="kicker">Achievers</div>
+      <h2 id="ach-title">From ALLENites to future doctors.</h2>
+      <p class="lead">Our NEET 2026 achievers, shown here as published. Add more verified results from official records as they are announced.</p>
+      <div class="hero-actions" style="margin-top:28px"><a class="btn btn-green magnetic" href="#enquiry">Talk to a counsellor</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="kicker">Campus life</div>
+      <h2 id="gallery-title">Inside ALLEN Vijayawada.</h2>
+      <p class="lead">Classrooms, study halls, residential buildings and the students who fill them. Click any photo to view it larger.</p>
+    </div>
+    <div class="gallery reveal">
+      <button type="button" class="tall" data-src="assets/gallery/residence-aerial.jpg" data-label="Residential buildings"><img src="assets/gallery/residence-aerial.jpg" alt="Aerial view of ALLEN residential buildings" loading="lazy"></button>
+      <button type="button" data-src="assets/gallery/classroom-study.jpg" data-label="Focused study"><img src="assets/gallery/classroom-study.jpg" alt="Students studying at desks in a classroom" loading="lazy"></button>
+      <button type="button" class="wide" data-src="assets/gallery/classroom-students.jpg" data-label="Full classrooms"><img src="assets/gallery/classroom-students.jpg" alt="Students in a classroom working at desks" loading="lazy"></button>
+      <button type="button" data-src="assets/gallery/campus-corridor.jpg" data-label="Campus corridor"><img src="assets/gallery/campus-corridor.jpg" alt="Campus corridor with notice board and study rooms" loading="lazy"></button>
+      <button type="button" data-src="assets/gallery/mentoring-session.jpg" data-label="One-to-one guidance"><img src="assets/gallery/mentoring-session.jpg" alt="Faculty guiding students at a table" loading="lazy"></button>
+      <button type="button" class="wide" data-src="assets/gallery/classroom-girls.jpg" data-label="Classroom focus"><img src="assets/gallery/classroom-girls.jpg" alt="Students studying in a classroom" loading="lazy"></button>
+      <button type="button" data-src="assets/gallery/study-hallway.jpg" data-label="Study hallway"><img src="assets/gallery/study-hallway.jpg" alt="Students studying in a hallway" loading="lazy"></button>
+      <button type="button" data-src="assets/gallery/classroom-teacher.jpg" data-label="Teaching in class"><img src="assets/gallery/classroom-teacher.jpg" alt="Classroom with students at desks and a teacher" loading="lazy"></button>
+      <button type="button" data-src="assets/gallery/aerial-allen-sankalpa.jpg" data-label="ALLEN Sankalpa"><img src="assets/gallery/aerial-allen-sankalpa.jpg" alt="Students formed into the words ALLEN Sankalpa on a sports track" loading="lazy"></button>
+      <button type="button" data-src="assets/gallery/sports-volleyball.jpg" data-label="Sports and activities"><img src="assets/gallery/sports-volleyball.jpg" alt="Volleyball match on campus" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" aria-labelledby="events-title">
+  <div class="wrap">
+    <div class="kicker reveal">Celebrations</div>
+    <h2 id="events-title" class="reveal">Sopan-Victory Celebration 2026.</h2>
+    <p class="lead reveal">Our students, parents and faculty came together to honour NEET-UG, ALLEN Sharp Exam, TALLENTEX and Olympiad achievers, and the batch toppers of our classroom programmes.</p>
+    <div class="events-grid">
+      <img class="reveal" src="assets/gallery/sopan-stage.jpg" alt="Students and faculty on stage at the Sopan celebration" loading="lazy">
+      <img class="reveal" src="assets/gallery/ambassador-awards.jpg" alt="ALLEN Ambassador awards presented on stage" loading="lazy">
+      <img class="reveal" src="assets/gallery/toppers-talk.jpg" alt="Toppers' Talk panel with students on stage" loading="lazy">
+      <img class="reveal" src="assets/gallery/press-sopan.jpg" alt="Press coverage of the Sopan-Victory Celebration 2026" loading="lazy">
     </div>
   </div>
 </section>
@@ -480,31 +625,18 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 <section id="admissions" aria-labelledby="adm-title">
   <div class="wrap">
     <div class="adm-grid">
-      <div>
+      <div class="reveal">
         <div class="kicker">Admission process</div>
         <h2 id="adm-title">Four steps from enquiry to admission.</h2>
         <p class="lead">The exact process varies by program and cycle. Our counsellors will confirm the steps for your child.</p>
-        <div class="hero-actions" style="margin-top:28px"><a class="btn btn-green" href="#enquiry">Start your enquiry</a></div>
+        <div class="hero-actions" style="margin-top:28px"><a class="btn btn-green magnetic" href="#enquiry">Start your enquiry</a></div>
       </div>
       <ol class="timeline" style="margin-top:0;grid-template-columns:1fr 1fr">
-        <li><h3>Enquiry</h3><p>Send us the form below or message us on WhatsApp.</p></li>
-        <li><h3>Counselling</h3><p>A one-to-one session to discuss goals, schedule and program fit.</p></li>
-        <li><h3>Assessment</h3><p>An assessment, including any scholarship process for the cycle.</p></li>
-        <li><h3>Admission</h3><p>Confirm the seat and complete the admission formalities.</p></li>
+        <li class="reveal"><h3>Enquiry</h3><p>Send us the form below or message us on WhatsApp.</p></li>
+        <li class="reveal"><h3>Counselling</h3><p>A one-to-one session to discuss goals, schedule and program fit.</p></li>
+        <li class="reveal"><h3>Assessment</h3><p>An assessment, including any scholarship process for the cycle.</p></li>
+        <li class="reveal"><h3>Admission</h3><p>Confirm the seat and complete the admission formalities.</p></li>
       </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ACHIEVERS -->
-<section id="achievers" class="sage" aria-labelledby="ach-title">
-  <div class="wrap achievers">
-    <img class="achievers-img" src="assets/images/achievers-poster.jpg" alt="ALLEN Vijayawada NEET achievers showcase" style="width:100%;border-radius:10px;box-shadow:0 20px 40px rgba(11,37,64,.18)">
-    <div>
-      <div class="kicker">Achievers</div>
-      <h2 id="ach-title">From Allenite to future doctor.</h2>
-      <p class="lead">Add verified results and student names here, taken only from official records.</p>
-      <div class="hero-actions" style="margin-top:28px"><a class="btn btn-green" href="#enquiry">Talk to a counsellor</a></div>
     </div>
   </div>
 </section>
@@ -512,8 +644,12 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
 <!-- CAMPUS -->
 <section class="campus" id="campus" aria-labelledby="campus-title">
   <div class="wrap campus-grid">
-    <div class="campus-photo" role="img" aria-label="ALLEN Residential Campus Vijayawada" style="background:linear-gradient(180deg,rgba(11,37,64,0) 40%,rgba(11,37,64,.7)),url(assets/images/campus-residential.jpg) center/cover no-repeat"><span>ALLEN Residential Campus Vijayawada</span></div>
-    <div>
+    <div class="campus-photos reveal">
+      <img src="assets/images/campus-residential.jpg" alt="ALLEN Residential Campus Vijayawada" loading="lazy">
+      <img src="assets/gallery/classroom-teacher.jpg" alt="Classroom teaching" loading="lazy">
+      <img src="assets/gallery/study-hallway.jpg" alt="Study hallway" loading="lazy">
+    </div>
+    <div class="reveal">
       <div class="kicker">Residential campus</div>
       <h2 id="campus-title">ALLEN Residential Campus Vijayawada</h2>
       <ul class="facts">
@@ -522,17 +658,17 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
         <li><b>Visits</b><span>Parents and students are welcome to plan a campus visit</span></li>
       </ul>
       <div class="campus-actions">
-        <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&amp;query=ALLEN+Residential+Campus+Edupugallu+Vijayawada" target="_blank" rel="noopener">Plan a visit</a>
-        <a class="btn btn-outline" href="#enquiry">Book a counselling session</a>
+        <a class="btn btn-green magnetic" href="https://www.google.com/maps/search/?api=1&amp;query=ALLEN+Residential+Campus+Edupugallu+Vijayawada" target="_blank" rel="noopener">Plan a visit</a>
+        <a class="btn btn-outline magnetic" href="#enquiry">Book a counselling session</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ENQUIRY -->
-<section id="enquiry" aria-labelledby="enq-title">
+<section id="enquiry" class="sage" aria-labelledby="enq-title">
   <div class="wrap enquiry-grid">
-    <div class="enquiry-side">
+    <div class="enquiry-side reveal">
       <div class="kicker">Admission enquiry</div>
       <h2 id="enq-title">Tell us about your child.</h2>
       <p class="lead">Share a few details and a counsellor will get back to you on your preferred channel.</p>
@@ -547,7 +683,7 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
       </ul>
     </div>
 
-    <form class="enquiry" id="enquiry-form" novalidate>
+    <form class="enquiry reveal" id="enquiry-form" novalidate>
       <div class="field">
         <label for="f-name">Student or parent name <span class="req" aria-hidden="true">*</span></label>
         <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
@@ -597,8 +733,8 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
       </div>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-actions">
-        <button class="btn btn-green" type="submit">Submit admission enquiry</button>
-        <button class="btn btn-wa" type="button" id="wa-direct">WhatsApp enquiry</button>
+        <button class="btn btn-green magnetic" type="submit">Submit admission enquiry</button>
+        <button class="btn btn-wa magnetic" type="button" id="wa-direct">WhatsApp enquiry</button>
         <small id="form-status" role="status" aria-live="polite">Your enquiry is saved to our admissions sheet. You can also send it on WhatsApp.</small>
       </div>
     </form>
@@ -639,13 +775,29 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
   </div>
 </footer>
 
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button class="close" type="button" aria-label="Close photo">&times;</button>
+  <img id="lightbox-img" alt="">
+  <p class="caption" id="lightbox-caption"></p>
+</dialog>
+
 <script>
 (function () {
-  // WhatsApp enquiry number, with country code, no spaces or +.
-  var WA_NUMBER = "919703395969";
+  var doc = document.documentElement;
+  doc.classList.add("js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // Year
   document.getElementById("yr").textContent = new Date().getFullYear();
 
+  // Header shadow on scroll
+  var header = document.getElementById("header");
+  function onScroll() { header.classList.toggle("scrolled", window.scrollY > 10); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Mobile nav
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
   toggle.addEventListener("click", function () {
@@ -653,12 +805,140 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
     toggle.setAttribute("aria-expanded", String(open));
   });
   nav.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-    }
+    if (e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
   });
 
+  // Word-by-word hero heading is animated by CSS on load; nothing to do here.
+
+  // Hero photo slideshow
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".slide-dots button"));
+  var current = 0, timer = null;
+  function show(n) {
+    current = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle("active", i === current); });
+    dots.forEach(function (d, i) { d.setAttribute("aria-current", i === current ? "true" : "false"); });
+  }
+  dots.forEach(function (d, i) {
+    d.addEventListener("click", function () { show(i); restart(); });
+  });
+  function restart() { if (timer) clearInterval(timer); if (!reduce) timer = setInterval(function () { show(current + 1); }, 5200); }
+  restart();
+
+  // Pointer motion: spotlight, hero card parallax, card tilt, magnetic buttons
+  var spot = document.getElementById("spotlight");
+  var heroCard = document.getElementById("heroCard");
+  if (finePointer && !reduce) {
+    var raf = null, px = 0, py = 0;
+    window.addEventListener("pointermove", function (e) {
+      px = e.clientX; py = e.clientY;
+      spot.classList.add("on");
+      if (!raf) raf = requestAnimationFrame(function () {
+        raf = null;
+        spot.style.setProperty("--cx", px + "px");
+        spot.style.setProperty("--cy", py + "px");
+      });
+      var hero = document.getElementById("top").getBoundingClientRect();
+      if (py < hero.bottom && heroCard) {
+        var nx = (px / window.innerWidth - 0.5), ny = (py / window.innerHeight - 0.5);
+        heroCard.style.setProperty("--px", (nx * -14).toFixed(1) + "px");
+        heroCard.style.setProperty("--py", (ny * -10).toFixed(1) + "px");
+      }
+    }, { passive: true });
+    window.addEventListener("pointerleave", function () { spot.classList.remove("on"); });
+
+    document.querySelectorAll(".tilt").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        card.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+      });
+    });
+
+    document.querySelectorAll(".tilt-img").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty("--ry", ((x - 0.5) * 10).toFixed(2) + "deg");
+        el.style.setProperty("--rx", ((0.5 - y) * 8).toFixed(2) + "deg");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg");
+      });
+    });
+
+    document.querySelectorAll(".magnetic").forEach(function (btn) {
+      btn.addEventListener("pointermove", function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        btn.style.setProperty("--bx", x + "px");
+        btn.style.setProperty("--by", y + "px");
+        btn.style.transform = "translate(" + ((x - r.width / 2) * 0.18).toFixed(1) + "px," + ((y - r.height / 2) * 0.28).toFixed(1) + "px)";
+      });
+      btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
+    });
+  }
+
+  // Scroll reveal (content is visible without JS; JS only adds motion)
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // Count-up stats when they come into view
+  function countUp(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (!target || reduce) return;
+    var start = performance.now(), dur = 1400;
+    function tick(now) {
+      var t = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased).toLocaleString("en-IN");
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString("en-IN");
+    }
+    el.textContent = "0";
+    requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window && !reduce) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll("[data-count]").forEach(function (el) { cio.observe(el); });
+  }
+
+  // Lightbox for the gallery
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lightbox-img");
+  var lbCap = document.getElementById("lightbox-caption");
+  document.querySelectorAll(".gallery button[data-src]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lbImg.src = b.getAttribute("data-src");
+      lbImg.alt = b.querySelector("img").alt;
+      lbCap.textContent = b.getAttribute("data-label");
+      lb.showModal();
+    });
+  });
+  lb.querySelector(".close").addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+
+  // Enquiry form: saves to the admissions sheet (existing Apps Script endpoint)
+  var SHEET_ENDPOINT = "https://script.google.com/a/macros/allenvijayawada.in/s/AKfycbxS7IEbOpP5z2TkgpDI87ClQRaPQ_FMyiYzhaZBpHaFQlF2ZEIBVKjQQkFPd7vr1AH7/exec";
+  var WA_NUMBER = "919703395969";
   var form = document.getElementById("enquiry-form");
   var status = document.getElementById("form-status");
 
@@ -666,41 +946,25 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
   function check() {
     var ok = true;
     var mobile = form.mobile.value.replace(/[\s-]/g, "");
-    function mark(id, bad) {
-      field(id).setAttribute("data-invalid", String(bad));
-      if (bad) ok = false;
-    }
+    function mark(id, bad) { field(id).setAttribute("data-invalid", String(bad)); if (bad) ok = false; }
     mark("f-name", !form.name.value.trim());
     mark("f-mobile", !/^(\+?91)?[6-9]\d{9}$/.test(mobile));
     mark("f-class", !form["class"].value);
     mark("f-program", !form.program.value);
     return ok;
   }
-
   function message() {
     var v = function (n) { return form[n].value.trim() || "-"; };
-    return [
-      "*ALLEN Vijayawada admission enquiry*",
-      "Name: " + v("name"),
-      "Mobile: " + v("mobile"),
-      "School: " + v("school"),
-      "Class: " + v("class"),
-      "Program: " + v("program"),
-      "District: " + v("district"),
-      "Preferred contact: " + form.contact.value,
-      "Message: " + v("message")
-    ].join("\n");
+    return ["*ALLEN Vijayawada admission enquiry*", "Name: " + v("name"), "Mobile: " + v("mobile"), "School: " + v("school"),
+      "Class: " + v("class"), "Program: " + v("program"), "District: " + v("district"),
+      "Preferred contact: " + form.contact.value, "Message: " + v("message")].join("\n");
   }
-
   function openWhatsApp(text) {
     window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
   }
-
-  var SHEET_ENDPOINT = "https://script.google.com/a/macros/allenvijayawada.in/s/AKfycbxS7IEbOpP5z2TkgpDI87ClQRaPQ_FMyiYzhaZBpHaFQlF2ZEIBVKjQQkFPd7vr1AH7/exec";
-
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
-    if (form.website.value) return; // honeypot
+    if (form.website.value) return;
     if (!check()) {
       status.textContent = "Please fix the highlighted fields.";
       var first = form.querySelector('[data-invalid="true"] input, [data-invalid="true"] select');
@@ -721,19 +985,13 @@ fieldset legend{font:600 .88rem var(--body);color:var(--ink);margin-bottom:8px}
     };
     status.textContent = "Submitting enquiry...";
     try {
-      await fetch(SHEET_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
+      await fetch(SHEET_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
       status.textContent = "Thank you. Your admission enquiry has been submitted.";
       form.reset();
     } catch (err) {
       status.textContent = "We could not submit the form right now. Please call one of the admission numbers.";
     }
   });
-
   document.getElementById("wa-direct").addEventListener("click", function () {
     openWhatsApp("Hello, I would like to enquire about admissions at ALLEN Vijayawada.");
   });
